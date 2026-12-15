@@ -460,10 +460,10 @@ You can use the script from [`package.json`](./package.json), to execute the tes
 $ npm run android.testingbot.app
 ```
 
-### LambdaTest
+### TestMu AI (formerly LambdaTest)
 
-This boilerplate provides a setup for testing with LambdaTest.
-Please check the [LambdaTest](./config/lambdatest) folder to see the setup for iOS and Android.
+This boilerplate provides a setup for testing with TestMu AI.
+Please check the [TestMu AI](./config/lambdatest) folder to see the setup for iOS and Android.
 
 Make sure you install the latest version of the `wdio-lambdatest-service` with:
 
@@ -471,7 +471,7 @@ Make sure you install the latest version of the `wdio-lambdatest-service` with:
 npm i wdio-lambdatest-service --save-dev
 ```
 
-There are 4 scripts that can be used.
+There are 5 scripts that can be used.
 See the [`package.json`](./package.json), to execute the tests in the cloud:
 
 ```sh
@@ -489,6 +489,10 @@ npm run android.lt.browser.emulator
 ```sh
 # To run browser tests in Android Real Device
 npm run android.lt.browser.realdevice
+```
+```sh
+# To run app tests in Android Real Device
+npm run android.lt.app.realdevice
 ```
 
 ## FAQ
