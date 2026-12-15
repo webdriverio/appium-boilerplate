@@ -4,7 +4,7 @@ import { config as baseConfig } from './wdio.shared.lambdatest.conf.js';
 export const config: WebdriverIO.Config = {
     ...baseConfig,
 
-    // LambdaTest specific configuration
+    // TestMu AI (formerly LambdaTest) specific configuration
     hostname: "mobile-hub.lambdatest.com",
 
     // Test specs
@@ -24,7 +24,7 @@ export const config: WebdriverIO.Config = {
             "deviceName": "Pixel 3",
             "platformVersion": "11",
             // To upload your app, refer to the following documentation:
-            // https://www.lambdatest.com/support/docs/application-setup-via-api/#upload-your-application
+            // https://www.testmuai.com/support/docs/application-setup-via-api/#upload-your-application
             "app": "lt://<>",
             "isRealMobile": true,
         },

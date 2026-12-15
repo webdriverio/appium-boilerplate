@@ -4,7 +4,7 @@ import { config as baseConfig } from './wdio.shared.lambdatest.conf.js';
 export const config: WebdriverIO.Config = {
     ...baseConfig,
 
-    // LambdaTest specific configuration
+    // TestMu AI (formerly LambdaTest) specific configuration
     hostname: "hub.lambdatest.com",
 
     // Test specs
