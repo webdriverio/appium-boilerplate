@@ -46,11 +46,19 @@ class Carousel {
      * There are 6 cards in the carousel, but only 1 is fully, and 1 is partially visible.
      * We can validate which card is active by checking if it is fully visible.
      * This can be done by checking if the card has position x=0.
+     * The carousel can still be animating after a swipe, so we give the card some time to get to that position.
      */
     async isCardActive(card: WebdriverIO.Element) {
-        const cardRectangles = await driver.getElementRect(card.elementId);
+        try {
+            await driver.waitUntil(
+                async () => (await driver.getElementRect(card.elementId)).x === 0,
+                { timeout: 5000, interval: 250 },
+            );
 
-        return cardRectangles.x === 0;
+            return true;
+        } catch {
+            return false;
+        }
     }
 
     /**

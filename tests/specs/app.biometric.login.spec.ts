@@ -48,15 +48,24 @@ describe('WebdriverIO and Appium, when interacting with a biometric button,', ()
         await NativeAlert.waitForIsShown();
         await expect(await NativeAlert.text()).toContain('Success');
 
-        if (driver.isIOS){
-            // Before we can close the alert we need to wait for the native "Face ID" modal to disappear
-            // This modal can not be detected by Appium, so we need to wait for it to disappear
-            // eslint-disable-next-line wdio/no-pause
-            await driver.pause(750);
-        }
-
         // Close the alert
-        await NativeAlert.topOnButtonWithText('OK');
+        if (driver.isIOS){
+            // The native "Face ID" modal can still cover the alert and can not be detected by Appium. A tap on the button
+            // while the modal is still there doesn't close the alert, so we keep tapping until the button is gone.
+            await driver.waitUntil(
+                async () => {
+                    if (!(await $('~OK').isExisting())) {
+                        return true;
+                    }
+                    await NativeAlert.topOnButtonWithText('OK');
+
+                    return false;
+                },
+                { timeout: 11000, interval: 1000, timeoutMsg: 'The alert could not be closed with the OK button' },
+            );
+        } else {
+            await NativeAlert.topOnButtonWithText('OK');
+        }
         await NativeAlert.waitForIsShown(false);
     });
 

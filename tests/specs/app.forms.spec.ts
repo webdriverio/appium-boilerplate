@@ -2,6 +2,7 @@ import TabBar from '../screenobjects/components/TabBar.js';
 import FormScreen from '../screenobjects/FormsScreen.js';
 import Picker from '../screenobjects/components/Picker.js';
 import NativeAlert from '../screenobjects/components/NativeAlert.js';
+import { hideKeyboard } from '../helpers/Utils.js';
 
 describe('WebdriverIO and Appium, when interacting with form elements,', () => {
     beforeEach(async () => {
@@ -24,20 +25,7 @@ describe('WebdriverIO and Appium, when interacting with form elements,', () => {
          *  (and thus is NOT starting with the keyboard hidden)
          *  the keyboard is closed here if it is still visible.
          */
-        if (await driver.isKeyboardShown()) {
-            /**
-             * Normally we would hide the keyboard with this command `driver.hideKeyboard()`, but there is an issue for hiding the keyboard
-             * on iOS when using the command. You will get an error like below
-             *
-             *  Request failed with status 400 due to Error Domain=com.facebook.WebDriverAgent Code=1 "The keyboard on iPhone cannot be
-             *  dismissed because of a known XCTest issue. Try to dismiss it in the way supported by your application under test."
-             *  UserInfo={NSLocalizedDescription=The keyboard on iPhone cannot be dismissed because of a known XCTest issue. Try to dismiss
-             *  it in the way supported by your application under test.}
-             *
-             * That's why we click outside of the keyboard.
-             */
-            await FormScreen.tapOnInputTextResult();
-        }
+        await hideKeyboard(FormScreen.inputTextResult);
     });
 
     it('should be able turn on and off the switch', async () => {
