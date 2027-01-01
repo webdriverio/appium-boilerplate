@@ -46,7 +46,7 @@ export const config: WebdriverIO.Config = {
             // Using wildcard to match all webview processes, or specify: ["process-wdiodemoapp", "process-org.wdiodemoapp"]
             'appium:additionalWebviewBundleIds': ['*'],
             // There are some issues when typing that not all keys are sent. This is a workaround to slow down the typing.
-            'appium:maxTypingFrequency': 30,
+            'appium:maxTypingFrequency': 10,
         },
     ],
 };

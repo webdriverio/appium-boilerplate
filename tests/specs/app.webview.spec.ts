@@ -110,12 +110,14 @@ describe('WebdriverIO and Appium, when interacting with a WebView,', () => {
                 title: /WebdriverIO.*/,
                 url: 'https://webdriver.io/',
             });
+            // Hiding the keyboard can leave the search box scrolled out of the viewport, which means it can't be
+            // interacted with, so make sure it is back in the viewport
+            await $('.DocSearch-Input').scrollIntoView();
             // Search for the OCR service
-            await $('.DocSearch-Input').setValue(
-                'ocr service for appium native apps'
-            );
+            await $('.DocSearch-Input').setValue('OCR Testing');
+            // The results are updated while typing, so wait until the first result is the one we are looking for
             await driver.waitUntil(async () =>
-                (await $('.DocSearch-HitsFooter').getText()).includes('See all')
+                (await $('#docsearch-hits0-item-0').getText()).includes('OCR Testing')
             );
             // Let's take the first result
             await $('#docsearch-hits0-item-0 a').click();

@@ -47,6 +47,12 @@ class Picker {
      */
     private static async setIOSValue (value: string) {
         await $(SELECTORS.IOS_PICKERWHEEL).addValue(value);
+        // The picker wheel needs some time to spin to the new value. If we tap on done before it has settled,
+        // a different value is selected, so wait until the wheel holds the value we want
+        await driver.waitUntil(
+            async () => (await $(SELECTORS.IOS_PICKERWHEEL).getText()) === value,
+            { timeout: 5000, timeoutMsg: `The picker wheel did not get the value "${value}"` },
+        );
         await $(SELECTORS.DONE).click();
     }
 }
