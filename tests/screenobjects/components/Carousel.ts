@@ -47,8 +47,8 @@ class Carousel {
      * We can validate which card is active by checking if it is fully visible.
      * This can be done by checking if the card has position x=0.
      */
-    async isCardActive(card: ChainablePromiseElement) {
-        const cardRectangles = await driver.getElementRect(await card.elementId);
+    async isCardActive(card: WebdriverIO.Element) {
+        const cardRectangles = await driver.getElementRect(card.elementId);
 
         return cardRectangles.x === 0;
     }

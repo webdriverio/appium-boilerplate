@@ -2,7 +2,7 @@
 
 
 > [!NOTE]
-> This boilerplate is for Webdriver V8 where the tests are written with `async`/`await` and TypeScript. If you need a boilerplate for older versions, check the following:
+> This boilerplate is for WebdriverIO v10 and Appium 3 (Node.js 22.23.4, 24.22.1, 26.12.1 or a later release of these lines), where the tests are written with `async`/`await` and TypeScript. If you need a boilerplate for older versions, check the following:
 >
 > - V7 (JavaScript) please click [here](https://github.com/webdriverio/appium-boilerplate/tree/v7)
 > - V7 (TypeScript, sync mode) please click [here](https://github.com/webdriverio/appium-boilerplate/tree/sync-mode)
