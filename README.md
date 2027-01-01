@@ -115,8 +115,8 @@ When using the Appium Inspector, you'll need to configure capabilities that matc
 ```json
 {
   "platformName": "Android",
-  "appium:deviceName": "Pixel_8_Pro_Android_15_API_35",
-  "appium:platformVersion": "15.0",
+  "appium:deviceName": "Pixel_9_API_37_0",
+  "appium:platformVersion": "17.0",
   "appium:orientation": "PORTRAIT",
   "appium:automationName": "UiAutomator2",
   "appium:app": "/path/to/your/app.apk",
@@ -129,8 +129,8 @@ When using the Appium Inspector, you'll need to configure capabilities that matc
 ```json
 {
   "platformName": "iOS",
-  "appium:deviceName": "iPhone 16 Pro",
-  "appium:platformVersion": "18.5",
+  "appium:deviceName": "iPhone 18 Pro",
+  "appium:platformVersion": "27.3",
   "appium:orientation": "PORTRAIT",
   "appium:automationName": "XCUITest",
   "appium:app": "/path/to/your/app.zip",

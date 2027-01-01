@@ -51,6 +51,7 @@ describe('WebdriverIO and Appium, when interacting with a biometric button,', ()
         if (driver.isIOS){
             // Before we can close the alert we need to wait for the native "Face ID" modal to disappear
             // This modal can not be detected by Appium, so we need to wait for it to disappear
+            // eslint-disable-next-line wdio/no-pause
             await driver.pause(750);
         }
 
