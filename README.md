@@ -2,8 +2,10 @@
 
 
 > [!NOTE]
-> This boilerplate is for Webdriver V8 where the tests are written with `async`/`await` and TypeScript. If you need a boilerplate for older versions, check the following:
+> This boilerplate is for WebdriverIO v10 and Appium 4 (Node.js 22.23.4, 24.22.1, 26.12.1 or a later release of these lines), where the tests are written with `async`/`await` and TypeScript. If you need a boilerplate for older versions, check the following:
 >
+> - V9 (TypeScript, Appium 3) please click [here](https://github.com/webdriverio/appium-boilerplate/tree/v9)
+> - V8 (TypeScript, Appium 2) please click [here](https://github.com/webdriverio/appium-boilerplate/tree/v8)
 > - V7 (JavaScript) please click [here](https://github.com/webdriverio/appium-boilerplate/tree/v7)
 > - V7 (TypeScript, sync mode) please click [here](https://github.com/webdriverio/appium-boilerplate/tree/sync-mode)
 
@@ -115,8 +117,8 @@ When using the Appium Inspector, you'll need to configure capabilities that matc
 ```json
 {
   "platformName": "Android",
-  "appium:deviceName": "Pixel_8_Pro_Android_15_API_35",
-  "appium:platformVersion": "15.0",
+  "appium:deviceName": "Pixel_9_API_37_0",
+  "appium:platformVersion": "17.0",
   "appium:orientation": "PORTRAIT",
   "appium:automationName": "UiAutomator2",
   "appium:app": "/path/to/your/app.apk",
@@ -129,8 +131,8 @@ When using the Appium Inspector, you'll need to configure capabilities that matc
 ```json
 {
   "platformName": "iOS",
-  "appium:deviceName": "iPhone 16 Pro",
-  "appium:platformVersion": "18.5",
+  "appium:deviceName": "iPhone 18 Pro",
+  "appium:platformVersion": "27.3",
   "appium:orientation": "PORTRAIT",
   "appium:automationName": "XCUITest",
   "appium:app": "/path/to/your/app.zip",

@@ -1,4 +1,4 @@
-import { BUNDLE_ID } from "./Constants.js";
+import { BUNDLE_ID } from './Constants.js';
 
 /**
  * Get the time difference in seconds
@@ -82,7 +82,7 @@ export async function openDeepLinkUrl(url:string) {
         // Assumption is made that the alert will be seen within 2 seconds, if not it did not appear
         await openButton.waitForDisplayed({ timeout: 2000 });
         await openButton.click();
-    } catch (e) {
+    } catch {
         // ignore
     }
 }
@@ -135,7 +135,7 @@ export async function executeInHomeScreenContext(action:() => Promise<void>): Pr
     try {
         // Execute the action in the home screen context
         result = await action();
-    } catch (e) {
+    } catch {
         // Ignore any exceptions during the action
     }
 
@@ -143,4 +143,38 @@ export async function executeInHomeScreenContext(action:() => Promise<void>): Pr
     await driver.updateSettings({ 'defaultActiveApplication': activeAppInfo.bundleId });
 
     return result;
+}
+
+/**
+ * Hide the keyboard by tapping on an element outside of the keyboard.
+ *
+ * Normally we would hide the keyboard with this command `driver.hideKeyboard()`, but there is an issue for hiding the keyboard
+ * on iOS when using the command. You will get an error like below
+ *
+ *  Request failed with status 400 due to Error Domain=com.facebook.WebDriverAgent Code=1 "The keyboard on iPhone cannot be
+ *  dismissed because of a known XCTest issue. Try to dismiss it in the way supported by your application under test."
+ *  UserInfo={NSLocalizedDescription=The keyboard on iPhone cannot be dismissed because of a known XCTest issue. Try to dismiss
+ *  it in the way supported by your application under test.}
+ *
+ * That's why we tap outside of the keyboard.
+ */
+export async function hideKeyboard(elementOutsideKeyboard: ChainablePromiseElement) {
+    if (driver.isIOS) {
+        // On iOS the keyboard can still be sliding in after the typing is done. If we tap before it is fully shown,
+        // the tap doesn't hide it and the keyboard stays open. So first wait until the keyboard is really there.
+        try {
+            await $('-ios class chain:**/XCUIElementTypeKeyboard').waitForDisplayed({ timeout: 3000 });
+        } catch {
+            // The keyboard didn't show up, for example when a hardware keyboard is connected, so there is nothing to hide
+            return;
+        }
+    } else if (!(await driver.isKeyboardShown())) {
+        return;
+    }
+
+    await elementOutsideKeyboard.click();
+    await driver.waitUntil(async () => !(await driver.isKeyboardShown()), {
+        timeout: 5000,
+        timeoutMsg: 'The keyboard was still shown after 5 seconds',
+    });
 }

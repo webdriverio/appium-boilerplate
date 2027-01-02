@@ -1,28 +1,28 @@
-import type { RectReturn } from "@wdio/protocols";
+import type { RectReturn } from '@wdio/protocols';
 
 let CAROUSEL_RECTANGLES: RectReturn;
 
 class Carousel {
     get carousel() {
-        return $(this.locatorStrategy("Carousel"));
+        return $(this.locatorStrategy('Carousel'));
     }
     get openSourceCard() {
-        return $(this.locatorStrategy("__CAROUSEL_ITEM_0__"));
+        return $(this.locatorStrategy('__CAROUSEL_ITEM_0__'));
     }
     get communityCard() {
-        return $(this.locatorStrategy("__CAROUSEL_ITEM_1__"));
+        return $(this.locatorStrategy('__CAROUSEL_ITEM_1__'));
     }
     get jsFoundationCard() {
-        return $(this.locatorStrategy("__CAROUSEL_ITEM_2__"));
+        return $(this.locatorStrategy('__CAROUSEL_ITEM_2__'));
     }
     get supportVideosCard() {
-        return $(this.locatorStrategy("__CAROUSEL_ITEM_3__"));
+        return $(this.locatorStrategy('__CAROUSEL_ITEM_3__'));
     }
     get extendableCard() {
-        return $(this.locatorStrategy("__CAROUSEL_ITEM_4__"));
+        return $(this.locatorStrategy('__CAROUSEL_ITEM_4__'));
     }
     get compatibleCard() {
-        return $(this.locatorStrategy("__CAROUSEL_ITEM_5__"));
+        return $(this.locatorStrategy('__CAROUSEL_ITEM_5__'));
     }
 
     private locatorStrategy(selector: string): string {
@@ -46,11 +46,19 @@ class Carousel {
      * There are 6 cards in the carousel, but only 1 is fully, and 1 is partially visible.
      * We can validate which card is active by checking if it is fully visible.
      * This can be done by checking if the card has position x=0.
+     * The carousel can still be animating after a swipe, so we give the card some time to get to that position.
      */
-    async isCardActive(card: ChainablePromiseElement) {
-        const cardRectangles = await driver.getElementRect(await card.elementId);
+    async isCardActive(card: WebdriverIO.Element) {
+        try {
+            await driver.waitUntil(
+                async () => (await driver.getElementRect(card.elementId)).x === 0,
+                { timeout: 5000, interval: 250 },
+            );
 
-        return cardRectangles.x === 0;
+            return true;
+        } catch {
+            return false;
+        }
     }
 
     /**
@@ -73,7 +81,7 @@ class Carousel {
     async swipeLeft() {
         // This uses the "new" `swipe` method that now supports native apps
         await driver.swipe({
-            direction: "left",
+            direction: 'left',
             scrollableElement: this.carousel,
             percent: 0.8,
         });
@@ -85,7 +93,7 @@ class Carousel {
     async swipeRight() {
         // This uses the "new" `swipe` method that now supports native apps
         await driver.swipe({
-            direction: "right",
+            direction: 'right',
             scrollableElement: this.carousel,
             percent: 0.8,
         });

@@ -39,7 +39,8 @@ class AndroidSettings {
      */
     private async postAndroidTenFingerPrintSetup(pin: number){
         await this.reEnterPin(pin);
-        if (this.platformVersion >= 14) {
+        // As of Android 17 the fingerprint setup is opened directly, so there is no need to select `Pixel Imprint` first
+        if (this.platformVersion >= 14 && this.platformVersion < 17) {
             await this.waitAndTap('Pixel Imprint');
         }
         if (this.platformVersion >= 12) {
@@ -54,7 +55,8 @@ class AndroidSettings {
      * Re-enter pin and submit screen
      */
     private async reEnterPin(pin: number) {
-        await (await this.findAndroidElementByMatchingText('Re-enter your PIN')).waitForDisplayed({ timeout: 10*1000 });
+        // The text differs per Android version, Android 17 shows `Enter your device PIN`
+        await (await this.findAndroidElementByMatchingText('(Re-enter your PIN|Enter your device PIN)')).waitForDisplayed({ timeout: 10*1000 });
         await this.executeAdbCommand(`input text ${pin} && input keyevent 66`);
     }
 
@@ -87,8 +89,10 @@ class AndroidSettings {
     /**
      * Find an Android element based on text that matches a regular expression which is case insensitive
      */
-    async findAndroidElementByMatchingText(string: string) {
-        const selector = `android=new UiSelector().textMatches("(?i)${string}")`;
+    async findAndroidElementByMatchingText(string: string, resourceId?: string) {
+        // The optional resource id narrows the selector down when the same text is shown more than once on the screen
+        const resourceIdSelector = resourceId ? `.resourceId("${resourceId}")` : '';
+        const selector = `android=new UiSelector()${resourceIdSelector}.textMatches("(?i)${string}")`;
 
         return $(selector);
     }
@@ -96,15 +100,15 @@ class AndroidSettings {
     /**
      * Wait on an element
      */
-    async waitForMatchingElement(string: string) {
-        await (await this.findAndroidElementByMatchingText(string)).waitForDisplayed({ timeout: 10*1000 });
+    async waitForMatchingElement(string: string, resourceId?: string) {
+        await (await this.findAndroidElementByMatchingText(string, resourceId)).waitForDisplayed({ timeout: 10*1000 });
     }
     /**
      * Wait and click on an element
      */
-    async waitAndTap(string: string) {
-        await this.waitForMatchingElement(string);
-        await (await this.findAndroidElementByMatchingText(string)).click();
+    async waitAndTap(string: string, resourceId?: string) {
+        await this.waitForMatchingElement(string, resourceId);
+        await (await this.findAndroidElementByMatchingText(string, resourceId)).click();
     }
 
     /**
@@ -116,7 +120,7 @@ class AndroidSettings {
                 await $('android=new UiSelector().descriptionContains("Dismiss")').click();
                 await $('android=new UiSelector().textMatches("(?i)Dismiss")').click();
             }
-        } catch (ign) { /* do nothing */ }
+        } catch { /* do nothing */ }
     }
 
     /**
@@ -130,13 +134,16 @@ class AndroidSettings {
         );
         // As of Android 14 there is a new flow to enable finger print
         if (this.platformVersion >= 14) {
-            // There might be two Device unlock options, the first is the notification, the second is the actual setting
+            // There might be two Device unlock options, the first is the notification, the second is the actual setting.
+            // The actual setting is the one with the `android:id/title` resource id, so we use that to get a unique match
+            const settingTitleId = 'android:id/title';
             // First wait for the right screen to be shown
-            await this.waitForMatchingElement('Device unlock.*');
+            await this.waitForMatchingElement('Device unlock.*', settingTitleId);
             // Android 14 might have notifications that might block searching the right element, so we need to close them
             await this.closeSettingsScreenLockNotifications();
-            await this.waitAndTap('Device unlock');
-            await this.waitAndTap('.*Fingerprint.*Unlock');
+            await this.waitAndTap('Device unlock', settingTitleId);
+            // The name of the setting differs per Android version, for example `Fingerprint Unlock` or `Fingerprint`
+            await this.waitAndTap('.*Fingerprint.*', settingTitleId);
         } else {
             await this.waitAndTap('.*Fingerprint.*');
         }
